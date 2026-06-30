@@ -1,0 +1,222 @@
+/* MatchMind AI Platform UI */
+#matchmind-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(10, 15, 30, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 9900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  font-family: 'Inter', 'Montserrat', sans-serif;
+  color: #fff;
+}
+
+#matchmind-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.mm-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.mm-header h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.mm-header p {
+  font-size: 1.2rem;
+  color: #aaa;
+}
+
+.mm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1000px;
+  width: 90%;
+}
+
+.mm-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.mm-card:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #00d2ff;
+  box-shadow: 0 15px 35px rgba(0, 210, 255, 0.2);
+}
+
+.mm-card-icon {
+  font-size: 3rem;
+}
+
+.mm-card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.mm-card-desc {
+  font-size: 0.9rem;
+  color: #bbb;
+  line-height: 1.4;
+}
+
+.mm-close {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  font-size: 2rem;
+  color: #fff;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+.mm-close:hover { opacity: 1; }
+
+#mm-open-btn {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  padding: 12px 24px;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 30px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 9000;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#mm-open-btn:hover {
+  background: rgba(0, 210, 255, 0.2);
+  border-color: #00d2ff;
+}
+
+/* Modals for Modules */
+.mm-module-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  width: 90%;
+  max-width: 800px;
+  background: rgba(15, 20, 35, 0.95);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(0, 210, 255, 0.3);
+  border-radius: 20px;
+  padding: 40px;
+  z-index: 9950;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+}
+.mm-module-modal.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: translate(-50%, -50%) scale(1);
+}
+.mm-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #aaa;
+}
+.mm-modal-close:hover { color: #fff; }
+
+/* Timeline UI for Explain This Moment */
+.mm-timeline {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin: 40px 0;
+  padding: 20px 0;
+}
+.mm-timeline::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-50%);
+  z-index: 1;
+}
+.mm-timeline-event {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.mm-timeline-event:hover {
+  transform: scale(1.2);
+}
+.mm-event-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #3a7bd5;
+  border: 3px solid #0f1423;
+  box-shadow: 0 0 10px rgba(0,210,255,0.5);
+  margin-bottom: 10px;
+}
+.mm-event-dot.goal { background: #4CAF50; }
+.mm-event-dot.card { background: #F44336; }
+.mm-event-dot.tactical { background: #FFC107; }
+
+.mm-event-time { font-size: 0.8rem; color: #fff; font-weight: bold; }
+.mm-event-label { font-size: 0.7rem; color: #aaa; text-align: center; width: 60px; margin-top: 5px; }
+
+/* AI Response Area in Modal */
+.mm-response-area {
+  margin-top: 30px;
+  padding: 20px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 12px;
+  min-height: 100px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+@media (max-width: 900px) {
+  .mm-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .mm-grid { grid-template-columns: 1fr; }
+}

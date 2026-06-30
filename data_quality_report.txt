@@ -1,0 +1,24 @@
+--- Data Quality Report ---
+Total Matches Checked: 964
+Missing Stadiums: 0 (0.0%)
+Missing Referees: 964 (100.0%)
+Missing Lineups: 964 (100.0%)
+Missing Event Timelines: 964 (100.0%)
+Missing Statistics: 964 (100.0%)
+
+--- Team Names Frequency (Check for inconsistencies) ---
+Brazil: 114
+Germany: 112
+Argentina: 88
+Italy: 83
+England: 74
+France: 73
+Spain: 67
+Mexico: 60
+Uruguay: 59
+Netherlands: 55
+Belgium: 51
+Sweden: 51
+Russia: 45
+Switzerland: 41
+South Korea: 38
